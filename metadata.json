@@ -1,0 +1,6 @@
+{
+  "name": "Nova Messenger",
+  "description": "Real-time messaging platform with private chats, groups, channels, stories, audio and video calling, Persian RTL support, and an admin console.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

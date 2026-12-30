@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --nova-accent: #0284c7;
+  --nova-accent-hover: #0369a1;
+  --nova-accent-soft: #e0f2fe;
+  --nova-accent-ink: #ffffff;
+  --nova-bubble-out: #0284c7;
+  --nova-bubble-out-text: #ffffff;
+}
+
+:root[data-accent="teal"] {
+  --nova-accent: #0d9488;
+  --nova-accent-hover: #0f766e;
+  --nova-accent-soft: #ccfbf1;
+  --nova-bubble-out: #0d9488;
+}
+
+:root[data-accent="indigo"] {
+  --nova-accent: #4f46e5;
+  --nova-accent-hover: #4338ca;
+  --nova-accent-soft: #e0e7ff;
+  --nova-bubble-out: #4f46e5;
+}
+
+:root[data-accent="amber"] {
+  --nova-accent: #d97706;
+  --nova-accent-hover: #b45309;
+  --nova-accent-soft: #fef3c7;
+  --nova-bubble-out: #d97706;
+}
+
+:root[data-accent="rose"] {
+  --nova-accent: #e11d48;
+  --nova-accent-hover: #be123c;
+  --nova-accent-soft: #ffe4e6;
+  --nova-bubble-out: #e11d48;
+}
+
+.dark {
+  --nova-accent-soft: rgba(2, 132, 199, 0.16);
+}
+.dark[data-accent="teal"] {
+  --nova-accent-soft: rgba(13, 148, 136, 0.18);
+}
+.dark[data-accent="indigo"] {
+  --nova-accent-soft: rgba(79, 70, 229, 0.18);
+}
+.dark[data-accent="amber"] {
+  --nova-accent-soft: rgba(217, 119, 6, 0.18);
+}
+.dark[data-accent="rose"] {
+  --nova-accent-soft: rgba(225, 29, 72, 0.18);
+}
+
+html {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+html[dir="rtl"] {
+  font-family: 'Vazirmatn', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+body,
+#root {
+  min-height: 100%;
+  min-height: 100dvh;
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Dynamic visual viewport height variable (updated via JS for iOS/Android keyboards) */
+.app-shell {
+  height: var(--nova-vvh, 100dvh);
+  max-height: var(--nova-vvh, 100dvh);
+}
+
+/* Safe area utilities for notched iOS/Android devices */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.ps-safe {
+  padding-inline-start: env(safe-area-inset-left, 0px);
+}
+.pe-safe {
+  padding-inline-end: env(safe-area-inset-right, 0px);
+}
+
+/* Momentum scrolling & clean overflow on mobile scrollable containers */
+.overflow-y-auto,
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent iOS Safari automatic zoom when focusing form controls */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars cleanly where horizontal tab strips scroll on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom subtle scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.32);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148, 163, 184, 0.52);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
